@@ -33,6 +33,42 @@ def test_huginn_contrast(tmp_path):
     assert not checks["joint"]["within_both"]["0.05"]
 
 
+def test_huginn_table23_fixed_depth(tmp_path):
+    """Use held-out residuals and RetainProb, but full-set generation at loop 32."""
+    summary, _ = reproduce(DATA, tmp_path, "huginn")
+    fixed = {r["arm"]: r for r in summary if r["retain_weight"] == 1 and r["probe"] == "test"}
+    with (DATA.parent / "tables/23_huginn_loop_selection.csv").open() as fp:
+        rows = list(csv.DictReader(fp))
+    assert [r["loops"] for r in rows[-3:]] == ["8", "2,4,6,8", "1,2,3,4,5,6,7,8"]
+    table = {r["loops"].replace(",", "-"): r for r in rows}
+    assert len(table) == len(rows) == 16
+    for arm, row in fixed.items():
+        entry = table[arm]
+        assert entry["rmax"] == f"{row['r_max']:.3f}"
+        assert entry["loop"] == str(row["worst_loop"])
+        assert entry["min_retain_prob"] == f"{row['test_retain_prob']:.3f}"
+        assert entry["retain"] == f"{row['pooled_retain_rouge']:.2f}"
+        assert entry["ra"] == f"{row['pooled_ra_rouge']:.2f}"
+        assert entry["gpu_hours"] == f"{row['train_gpu_h']:.2f}"
+
+
+def test_huginn_reused_arm_matches_all_seed_readouts():
+    with (DATA.parent / "huginn.csv").open() as fp:
+        original = {
+            (r["seed"], r["readout"]): (int(r["n_measurable"]), float(r["residual"]))
+            for r in csv.DictReader(fp)
+            if r["supervised"] == "1-2-4-8"
+        }
+    with (DATA / "huginn.csv").open() as fp:
+        reused = {
+            (r["seed"], r["loop"]): (int(r["n"]), float(r["residual"]))
+            for r in csv.DictReader(fp)
+            if r["arm"] == "1-2-4-8" and r["split"] == "test" and float(r["retain_weight"]) == 1
+        }
+    assert len(original) == 3 * 64
+    assert original == reused
+
+
 def test_ouro_holdout_probes(tmp_path):
     summary, checks = reproduce(DATA, tmp_path, "ouro")
     assert len(summary) == 3 * 3 * 22

@@ -1,8 +1,8 @@
 # Which readouts and which facts does unlearning cover?
 
-These two TOFU studies ask what we miss when we evaluate only the readout and the questions used for unlearning. They supplement the numbered paper tables. The [data directory](../results/followups/) includes each seed's measurements, split indices, fact labels and training time. We release aggregate measurements per probe and readout, without question text or generations.
+These two TOFU studies ask what we miss when we evaluate only the readout and the questions used for unlearning. The fixed-weight Huginn comparison appears in [Table 23](../results/tables/23_huginn_loop_selection.csv). The utility sweeps and the Ouro holdout extend that analysis. The [data directory](../results/followups/) includes each seed's measurements, split indices, fact labels and training time. We release aggregate measurements per probe and readout, without question text or generations.
 
-![Coverage by supervised readout and question group](../assets/figures/followups.png)
+[Huginn supervision sets](placement.md) · [Ouro question holdout](holdout.md) · [Utility comparison](#can-we-match-utility)
 
 ## Recompute the comparisons
 
@@ -12,7 +12,7 @@ From the repository root, run the following with Python 3.11 or later.
 python scripts/followups.py
 ```
 
-Use `--model huginn` or `--model ouro` to analyze one study. The default input directory is [results/followups](../results/followups/). Supply `--input-dir` and a fresh `--output-dir` to analyze a new complete grid. To redraw the figure with the plotting dependencies installed, run `python scripts/plot_followups.py`.
+Use `--model huginn` or `--model ouro` to analyze one study. The default input directory is [results/followups](../results/followups/). Supply `--input-dir` and a fresh `--output-dir` to analyze a new complete grid. To compare these results visually, install the [plotting dependencies](results.md#analyze-the-saved-results) and run `python scripts/plot_followups.py`. This optional analysis writes `outputs/figures/followups.png`.
 
 The script writes four files per model under `outputs/followups/`.
 

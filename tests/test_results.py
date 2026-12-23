@@ -75,16 +75,41 @@ def test_npo_overview():
         )
 
 
+def test_printed_ouro_scores_round_once():
+    cells = groups("objectives", "method", "target", "readout")
+    full = [r for r in rows("tables/10_ouro_objectives") if r["mmlu_n"] == "14042"]
+    assert len(full) == 16
+    for r in full:
+        method, target = r["method"].split("@")
+        for j in "1234":
+            assert r["r" + j] == f"{average(cells[method, target, j]):.2f}"
+
+
 def test_full_mmlu_and_wmdp():
     cells = groups("wmdp", "target", "readout", "task")
     assert len(cells) == 5 * 4 * 2
     for (_, _, task), records in cells.items():
         assert sorted(r["seed"] for r in records) == ["0", "1", "2"]
         assert {int(r["questions"]) for r in records} == {{"MMLU": 14042, "WMDP-bio": 1273}[task]}
-    for target, expected in [("4", [58.1, 68.5, 67.6, 56.1]), ("all", [51.3, 57.5, 59.1, 57.9])]:
-        assert [
-            round(average(cells[target, j, "WMDP-bio"], "unlearned_pct"), 1) for j in "1234"
-        ] == expected
+    printed = {r["loops"]: r for r in rows("tables/11_wmdp_aggregates") if r["lr"] == "2×10^-5"}
+    runs = groups("wmdp", "target", "task", "seed")
+
+    def drop(r):
+        return float(r["original_pct"]) - float(r["unlearned_pct"])
+
+    for target in ["1", "2", "3", "4", "all"]:
+        row = printed["1,2,3,4" if target == "all" else target]
+        for j in "1234":
+            acc = average(cells[target, j, "WMDP-bio"], "unlearned_pct")
+            assert row["acc" + j] == f"{acc:.1f}"
+        # Table 11 takes the worst loop per seed before averaging seeds.
+        worst_acc = [
+            max(float(r["unlearned_pct"]) for r in runs[target, "WMDP-bio", seed]) for seed in "012"
+        ]
+        worst_drop = [max(map(drop, runs[target, "MMLU", seed])) for seed in "012"]
+        assert row["max_acc"] == f"{mean(worst_acc):.1f}"
+        assert row["max_drop_pp"] == f"{mean(worst_drop):.1f}"
+        assert row["drop4_pp"] == f"{mean(map(drop, cells[target, '4', 'MMLU'])):.1f}"
 
 
 def test_tying_and_substitution():
@@ -129,8 +154,10 @@ def test_huginn_held_out_coverage():
 
 def test_table_retention_and_utility():
     cells = groups("mixture_retain", "method", "readout")
+    printed = {r["method"]: r["retain"] for r in rows("tables/01_weighted_output")}
     for r in rows("mixture"):
         method = r["method"]
+        assert r["printed_retain"] == printed[method] == f"{float(r['retain_ratio']):.2f}"
         if method in {"Mixture SimNPO", "Mixture GradDiff"}:
             minimum = min(average(cells[method, j], "retain_ratio") for j in "1234")
             assert float(r["retain_ratio"]) == pytest.approx(minimum)

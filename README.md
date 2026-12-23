@@ -1,117 +1,112 @@
-# Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models
+# 🔁 Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models
 
-**Tongyao Zhu · Wai Hong Teh · Min-Yen Kan**<br>
-National University of Singapore
+Tongyao Zhu, Wai Hong Teh, and Min-Yen Kan
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab)](pyproject.toml)
-[![License](https://img.shields.io/badge/Code-Apache%202.0-2d745c)](LICENSE)
-[Reproduce the results](#reproduce-the-results) · [Two follow-up experiments](docs/followups.md) · [Train a model](#train-a-model) · [Paper guide](docs/paper_map.md) · [Checkpoints](docs/checkpoints.md)
+<sub>National University of Singapore</sub>
 
-**Can a model recover a forgotten fact simply by running fewer loops?** On TOFU, we apply negative preference optimization (NPO) at loop 4 of Ouro-2.6B. At that loop the model retains only **0.04** of its original log-likelihood advantage over a model trained without the forget set. Read the same weights after a single loop and the residual rises to **0.38**.
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-green.svg)](pyproject.toml)
+[![Figures](https://img.shields.io/badge/paper-figures-674ea7.svg)](assets/figures/)
+[![Tables](https://img.shields.io/badge/paper-tables-674ea7.svg)](results/tables/)
 
 <p align="center">
-  <img src="assets/figures/figure01.png" alt="Ouro reuses the same block four times. After NPO at loop 4, residual knowledge is 0.38, 0.26, 0.10 and 0.04 at loops 1 through 4. LoopNPO keeps it below 0.05 at every loop." width="100%">
+  <a href="assets/figures/overview.pdf"><img src="assets/figures/overview.png" width="100%" alt="Figure 1. Ouro applies the same block four times. NPO at loop 4 leaves residuals of 0.38, 0.26, 0.10 and 0.04. LoopNPO keeps the residual at or below 0.04 at every loop."></a>
+  <br>
+  <sub><b>Figure 1.</b> Read across a row to change the number of loops at inference while keeping the model fixed. Darker blue means more knowledge remains.</sub>
 </p>
 
-Read the matrix **across a row** to see what happens when only the inference depth changes. Lower values indicate stronger forgetting. We call a readout cleared when its mean residual across unlearning seeds is at most 0.10, before rounding.
+**If a model forgets a fact after four loops, what happens when we stop after one?** Looped language models apply the same block of layers repeatedly. We use this flexibility to test whether forgetting transfers across loops.
 
-## What did we find?
+On [TOFU](https://huggingface.co/datasets/locuslab/TOFU), we apply negative preference optimization (NPO) at loop 4 of Ouro-2.6B. We compare the log probability of each target answer against a reference model trained without the forget set. The fraction of the original gap that remains, or [residual knowledge](assets/figures/score_schematic.pdf), rises from **0.04 at loop 4** to **0.38 at loop 1**.
 
-| Question | Result | Evidence |
-| --- | --- | --- |
-| Does forgetting at the supervised loop transfer? | All 16 tested single-loop configurations clear their target on Ouro-2.6B. Only RMU@2 clears all four loops. | [Objective comparison](results/objectives.csv) |
-| Does the last application suffice? | Using the updated block only on the final pass leaves 0.57 residual at loop 4 on Ouro and 0.12 on Dory. | [Block substitutions](results/block_replay.csv) |
-| Can we improve coverage? | LoopNPO reduces the worst residual on Ouro-2.6B from 0.38 to 0.04. | [Matched comparisons](results/coverage.csv) |
-| Must we supervise every loop? | On Huginn, supervising loops 1, 2, 4 and 8 clears all 64 evaluated readouts on held-out authors. Replacing 8 with 7 leaves a worst residual of 0.14. | [Readout selection](results/tables/23_huginn_loop_selection.csv) |
+We propose **LoopNPO**, which averages the unlearning losses at several loops. Supervising all four loops brings the worst residual on Ouro-2.6B down to **0.04**. On Huginn, we can cover 64 readouts by supervising just four.
 
-## Reproduce the results
+## Main Results 🔎
 
-With **Python 3.11+** you can recompute the objective comparison, audit the coverage results and export the tables. This step runs offline from the cloned repository without a checkpoint or GPU.
+| Question | What we find |
+| --- | --- |
+| Does forgetting transfer across loops? | All 16 [objective and loop combinations](results/tables/10_ouro_objectives.csv) clear the supervised loop on Ouro-2.6B. Only RMU at loop 2 clears all four. |
+| Does the model matter? | After NPO at loop 4, [Ouro-2.6B](assets/figures/overview.pdf) and [Dory](assets/figures/families.pdf) both clear loop 4. At loop 1, their residuals are 0.38 and 0.09, respectively. |
+| What do earlier loops contribute? | We [swap the original and unlearned blocks](assets/figures/npo4_passes.pdf) at inference. Using the unlearned block only on the final pass recovers most of the forgetting in Dory. In Ouro, forgetting builds up over several passes. |
+| Can we change how far forgetting transfers? | On [LoopedLM-P2](assets/figures/kappa_sweep.pdf), [doubling the decay rate](results/tables/17_independent_multipliers.csv) of the previous hidden state improves transfer in both directions between loops 1 and 5. |
+| Which loops need supervision? | On [Huginn](results/tables/23_huginn_loop_selection.csv), supervising {1, 2, 4, 8} clears all 64 readouts on the test authors. Moving supervision from loop 1 to loop 6 leaves **0.83** at loop 1, even though every later loop clears. |
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/figures/methods_main.pdf"><img src="assets/figures/methods_main.png" width="100%" alt="Figure 3. Four objective-specific transfer matrices for Ouro-2.6B."></a>
+      <br>
+      <sub><b>Figure 3 · Ouro-2.6B.</b> The outlined cells show forgetting at the supervised loop. The other cells show how far it transfers.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="assets/figures/huginn_depths.pdf"><img src="assets/figures/huginn_depths.png" width="100%" alt="Figure 9. Huginn residuals across 64 readouts as the early loops and deepest supervised loop vary."></a>
+      <br>
+      <sub><b>Figure 9 · Huginn.</b> With loops 1, 2 and 4 fixed, moving the fourth target from loop 7 to 8 brings the entire curve below 0.10.</sub>
+    </td>
+  </tr>
+</table>
+
+We call a loop *cleared* when its [mean residual knowledge](docs/results.md#reading-a-transfer-matrix) across seeds is at most 0.10 before rounding. For Huginn, we hold out ten authors when choosing loops. All 20 forget authors participate in unlearning.
+
+## What You Will Find Here 📦
+
+```text
+loop_unlearning/   Model readouts, training objectives, evaluation and interventions
+configs/           TOFU recipes for Ouro, Huginn and Parcae
+scripts/           Experiment launchers and offline analysis
+assets/figures/    Original paper PDFs and PNG previews
+results/           Per-seed measurements, figure data and 23 paper tables
+docs/              Experiment guides and a map from paper sections to code
+tests/             CPU tests for training, scoring and reported results
+```
+
+## Reproduce the Main Run 🚀
+
+### Check the results without a GPU
+
+With Python 3.11 or later, run the following from the repository root. These commands use the bundled measurements and require no additional packages or model downloads.
 
 ```bash
-git clone git@github.com:tongyao-zhu/looped-unlearning.git
-cd looped-unlearning
 python scripts/reproduce.py
 python scripts/tables.py
 python scripts/followups.py
 ```
 
-- `reproduce.py` checks 196 seed/readout scores against the saved answer log probabilities and recomputes the full MMLU drops from correct-answer counts for all four answer orders. Inspect `outputs/audit/ouro26_summary.csv` for both the original TOFU scores and the scores paired with full MMLU.
-- `tables.py` renders 23 tables from rounded manuscript snapshots in `outputs/tables.md`.
-- `followups.py` recomputes the Huginn and Ouro comparisons below and records the development-set choices in `outputs/followups/`.
+The first command checks the Ouro-2.6B transfer matrices and Huginn loop selection. Look for the NPO@4 row **0.383, 0.257, 0.096, 0.039** in the terminal. The other commands write the manuscript tables to `outputs/tables.md` and the [two additional comparisons](docs/followups.md) to `outputs/followups/`.
 
-To redraw all 10 figures and the four main tables as PDF and PNG, install the plotting dependencies.
+### Train NPO@4 and LoopNPO on Ouro-2.6B
 
-```bash
-python -m pip install -e '.[plots]'
-python scripts/plot_results.py --output-dir outputs/figures
-python scripts/plot_followups.py
-```
-
-See [how the results were computed](docs/results.md) and [which experiments have runnable training code](docs/paper_map.md). This release includes portable implementations of the main TOFU experiments. The other benchmarks and some model families are represented by measurements and analysis code.
-
-## Two follow-up experiments
-
-**Which loops need direct supervision?** We hold Huginn's training depth at eight and replace one of four supervised loops. With the standard retain weight, supervising {2, 4, 6, 8} clears loops 2–64 but leaves a residual of 0.831 at loop 1. Moving supervision from loop 6 to loop 1 brings every loop below 0.10. Excluding loop 1 reverses the ranking. [Huginn training and evaluation](docs/placement.md)
-
-**Does forgetting extend to other facts about the same author?** We unlearn 12 of each author's 20 questions on Ouro-1.4B. Supervising all four loops yields a worst residual of 0.029 on those questions and 0.041 when we rephrase them. On 34 held-out questions about distinct facts, it reaches 0.319. [Ouro training and evaluation](docs/holdout.md)
-
-![Worst residual on Huginn with and without the first loop, and on Ouro across question types](assets/figures/followups.png)
-
-We report these comparisons at a fixed retain weight. The settings we selected for similar utility on development authors exceeded our tolerance on test authors. See the [full comparison and its limits](docs/followups.md) or recompute the summaries in `outputs/followups/` with `python scripts/followups.py`.
-
-## How LoopNPO works
-
-A learned gate can combine the four logits into a single output. That objective leaves room for the individual readouts to disagree. **LoopNPO computes a separate loss at each supervised loop and averages the losses.** Each forget loss uses the original model at the same depth as its reference. Each retain loss is the negative log likelihood of the retained answers.
-
-$$
-\mathcal L(S) = \frac{1}{|S|}\sum_{k \in S}
-\left(\mathcal L_{\rm NPO}^{(k)} + \gamma\,\mathcal L_{\rm retain}^{(k)}\right).
-$$
-
-With four supervised loops, placement matters. In Huginn, four evenly spaced targets on a logarithmic grid can leave earlier readouts exposed. Moving two targets to loops 1 and 2 covers the earlier readouts and shortens the forward pass during unlearning.
-
-<p align="center">
-  <img src="assets/figures/figure10.png" alt="Huginn residuals over 64 loops and worst residual as the deepest supervised loop varies." width="94%">
-</p>
-
-The result establishes that four targets suffice in this comparison. It does not identify a universally minimal set of targets.
-
-## Train a model
-
-Use a separate environment on a training machine. Install a PyTorch build appropriate for your CUDA runtime first. The training guide lists the memory requirements, pinned revisions and recipe-specific settings.
+On a CUDA machine, install a compatible PyTorch build in a fresh Python environment. Preview the commands before running them.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m loop_unlearning.training --config configs/ouro26.yaml --recipe npo@4 --dry-run
-python scripts/run_ouro.py --comparison last --seeds 0
+python scripts/run_ouro.py --comparison last
 ```
 
-The last command prints a plan. To train, first review the [pinned model code](docs/models.md). The following command enables custom Transformers code and executes the full three-seed comparison on one visible GPU. It fine-tunes the two reference models, trains NPO@4 and LoopNPO from the original model, scores all four readouts and writes the transfer matrix. Use a new output directory and allow room for eight complete checkpoints.
+Review the [pinned model code](docs/models.md) before enabling execution. The following command loads custom Transformers code, fine-tunes the original and retain models, then trains both methods with seeds 0, 1 and 2. Allow space for eight complete checkpoints.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python scripts/run_ouro.py --comparison last \
   --output-dir runs/ouro26 --execute
 ```
 
-Use `--comparison matrix` for NPO@1 through NPO@4 plus LoopNPO. Use `--references PATH_TO_ORIGINAL PATH_TO_RETAIN` to reuse a matched pair. For individual objectives, other model families or a custom set of loops, see [Training on TOFU](docs/training.md).
+Inspect `matrix.csv` and `per_seed.csv` under `runs/ouro26/transfer/`. To include NPO at loops 1–3, use `--comparison matrix` in a fresh output directory. The [weighted output](docs/training.md#multi-loop-and-weighted-outputs) uses a separate recipe.
 
-## What you will find here 📦
+## Where to Go Next 🧭
 
-| Directory | Contents |
+| I want to… | Start here |
 | --- | --- |
-| [configs/](configs/) | Ouro-1.4B, Ouro-2.6B, Huginn and Parcae recipes |
-| [loop_unlearning/](loop_unlearning/) | Physical readouts, training objectives, evaluation, interventions and analysis |
-| [results/](results/) | Numeric figure inputs, anonymized answer scores, per-seed measurements and table snapshots |
-| [scripts/](scripts/) | Offline reproduction, plotting, checkpoint verification and the Ouro workflow |
-| [tests/](tests/) | Numerical regression tests and synthetic CPU checks |
-| [docs/](docs/) | [Paper guide](docs/paper_map.md), [evaluation](docs/evaluation.md), [utility](docs/utility.md) and [mechanism experiments](docs/interventions.md) |
+| Find the code and data for a paper result | [Paper map](docs/paper_map.md) · [Original figures](assets/figures/) · [Tables](results/tables/) · [Script guide](scripts/) |
+| Run another objective or model | [Training recipes](docs/training.md) · [Model support](docs/models.md) |
+| Check forgetting and utility | [Evaluation](docs/evaluation.md) · [Utility](docs/utility.md) · [Checkpoint verification](docs/checkpoints.md) |
+| Reproduce the mechanism experiments | [Block and state substitutions](docs/evaluation.md#block-substitution-and-state-transplant) · [Input re-injection](docs/interventions.md) |
+| Compare supervision sets at fixed training depth | [Huginn placement](docs/placement.md) · [Table 23](results/tables/23_huginn_loop_selection.csv) |
+| Test reworded questions and other facts about the same author | [Ouro-1.4B holdout](docs/holdout.md) · [Results and utility checks](docs/followups.md) |
+| Analyze the figure data | [CSV inputs and plotting commands](docs/results.md) · [Tests](tests/) |
 
-Run `python -m pytest -q` with the full dependencies installed. Tests use the included measurements and synthetic tensors. They do not download models.
+The five Ouro-2.6B snapshots for the NPO@4 comparison are private. The repository includes their file digests and recorded scores. The [paper map](docs/paper_map.md#precision-and-scope) lists which experiments include runnable training code and which provide measurements for analysis.
 
-## Citation
+## Citation ✍️
 
 ```bibtex
 @unpublished{zhu2026shared,
@@ -122,6 +117,6 @@ Run `python -m pytest -q` with the full dependencies installed. Tests use the in
 }
 ```
 
-## Acknowledgments and license
+## Acknowledgements and License
 
-Our work builds on [OpenUnlearning](https://github.com/locuslab/open-unlearning), [TOFU](https://huggingface.co/datasets/locuslab/TOFU) and the model releases linked in the [model guide](docs/models.md). See [LICENSE](LICENSE), [NOTICE](NOTICE) and the [upstream MIT notice](third_party/OpenUnlearning.LICENSE). Obtain external models and data under their own terms. No model weights, raw benchmark documents or generated answers are bundled.
+We build on [OpenUnlearning](https://github.com/locuslab/open-unlearning), [TOFU](https://huggingface.co/datasets/locuslab/TOFU) and the [model releases](docs/models.md). The code is available under the [Apache 2.0 license](LICENSE). See [NOTICE](NOTICE) and the [upstream MIT license](third_party/OpenUnlearning.LICENSE). Models and datasets retain their respective terms.

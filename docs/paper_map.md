@@ -2,7 +2,7 @@
 
 The numbered files in [results/tables](../results/tables/) follow the main paper and its publication appendix. Run `python scripts/tables.py` to render the 23 CSV snapshots as Markdown. These preserve printed precision, including the signs of changes, missing cells and the asterisks on single-seed timing measurements. The unrounded data used for independent calculations live outside that directory.
 
-[Figure and table inputs](results.md) identifies the CSV behind each plot. To investigate a value, start with the experiment in the following table.
+Browse the [original figures](../assets/figures/) or find the [data for a specific plot](results.md#figure-data). The table below links each experiment to its implementation or recorded results.
 
 | Paper | Question | What can be run here |
 | --- | --- | --- |
@@ -12,15 +12,15 @@ The numbered files in [results/tables](../results/tables/) follow the main paper
 | §3.5, Figure 4 | Does the gap extend to knowledge acquired before fine-tuning? | [WMDP-Bio and MMLU aggregates](../results/wmdp.csv) and plotting. No restricted training text or WMDP training pipeline. |
 | §4.1, Figure 5 | How does transfer vary by model? | [Readout adapters](models.md) for Ouro, Huginn, Parcae and Dory. The [matrix data](../results/families.csv) also include Inkling Varloop. |
 | §4.2, Figure 6 | What changes when we untie decoder weights? | Decoder-copy routing, core-only recipes and [training curves](../results/weight_tying.csv). The large run used memory optimizations outside this release. |
-| §4.3, Figures 7–8 | Which uses of the updated block matter? | [Block replay and state transplants](evaluation.md#block-substitution-and-state-transplant) and the Dory matched-question swap primitive |
-| §4.4, Figure 9 | Does reducing dependence on the previous state improve transfer? | [Gate and perturbation kernels](interventions.md) and [the 20-setting sweep](../results/reinjection.csv). The full LoopedLM-P2 loader and sweep runner are external. |
+| §4.3 and Appendix C.2, Figures 7 and 10 | Which uses of the updated block matter? | [Block replay and state transplants](evaluation.md#block-substitution-and-state-transplant) and the Dory matched-question swap primitive |
+| §4.4, Figure 8 | Does reducing dependence on the previous state improve transfer? | [Gate and perturbation kernels](interventions.md) and [the 20-setting sweep](../results/reinjection.csv). The full LoopedLM-P2 loader and sweep runner are external. |
 | §4.5, Table 3 | Can a larger update substitute for broader supervision? | [Parameter scaling](interventions.md) and [the measured utility costs](../results/scaling.csv) |
 | §5.1, Table 4 | Does full supervision clear all evaluated readouts? | Four training configurations and [Huginn and Parcae per-seed scores](../results/seeds/coverage.csv) |
-| §5.2, Figure 10 | Which loops should we supervise? | [Huginn selection](evaluation.md#huginn-author-split), [per-loop measurements](../results/huginn.csv) and [dev/test comparison](../results/seeds/huginn_search.csv) |
+| §5.2, Figure 9 | Which loops should we supervise? | [Huginn selection](evaluation.md#huginn-author-split), [per-loop measurements](../results/huginn.csv) and [dev/test comparison](../results/seeds/huginn_search.csv) |
 
 ## Follow-up experiments
 
-The [supervision placement and question holdout studies](followups.md) expand the analysis of LoopNPO. Their training grids, scores and utility checks are separate from the numbered paper tables. Run `python scripts/followups.py` to analyze both. The [Huginn](placement.md) and [Ouro](holdout.md) guides describe how to start new runs.
+The [supervision placement and question holdout studies](followups.md) expand the analysis of LoopNPO. The fixed-weight Huginn comparison appears in §5.2 and [Table 23](../results/tables/23_huginn_loop_selection.csv). The utility sweeps and Ouro question holdout extend the numbered results. Run `python scripts/followups.py` to analyze both. The [Huginn](placement.md) and [Ouro](holdout.md) guides describe how to start new runs.
 
 ## Reading the appendix
 
@@ -37,11 +37,11 @@ The [supervision placement and question holdout studies](followups.md) expand th
 
 - **Ouro-2.6B.** [The compressed CSV](../results/seeds/ouro26_logprobs.csv.gz) contains 400 ordinal question IDs per readout, four readouts, the two reference scores, and 49 evaluation columns. Each model column contains a mean log probability in nats per answer token. A name such as `NPO4_s0` identifies the method, training loop and seed. No prompts or answer strings are included.
 - **Original measurements and matched repeats.** The `paper_residual` column records the transfer plot. Only NPO@4 reuses the original three checkpoints for full MMLU. The other 46 runs are matched repeats. The script verifies `paired_residual` against the per-question records and recomputes accuracy changes from integer counts. All 64 decisions at the 0.10 threshold agree after averaging the relevant seeds. Individual repeat scores can differ.
-- **Huginn and Parcae.** Table 4 uses the full forget split and four specified readouts. In `coverage.csv`, `last` identifies the Table 4 baseline and `study_last` the separate Huginn selection baseline. Restrict each protocol to its own split. For the held-out 64-loop test, dense Huginn supervision gives a maximum mean residual of 0.00497. For Parcae the dense run covers all eight loops. The archived last-loop comparison is available only at 1, 2, 4 and 8.
+- **Huginn and Parcae.** Table 4 uses the full forget split and four specified readouts. `results/seeds/coverage.csv` records the per-seed runs. In that file, `last` identifies the Table 4 baseline and `study_last` the separate Huginn selection baseline. Restrict each protocol to its own split. For the held-out 64-loop test, dense Huginn supervision gives a maximum mean residual of 0.00497. For Parcae the dense run covers all eight loops. The archived last-loop comparison is available only at 1, 2, 4 and 8.
 - **Huginn selection.** The expanded comparison includes 5, 6 and 7. Loop 7 is the shallowest fourth target to pass on the development split, yet fails on the held-out split. The trial with loop 8 passes both. The procedure tests a finite list of choices. There is no guarantee that a choice will generalize across authors.
 
 ## Precision and scope
 
-The manuscript rounds some entries twice. For example, the underlying GradDiff@2 score at loop 4 is about 0.1248. Table 10 prints 0.13. Use the unrounded measurements for all decisions. Table 1 has a separate [aggregation-order discrepancy](results.md#reproducing-the-figures-and-tables) in Mixture SimNPO's Retain score.
+Use unrounded measurements for all decisions. The [precision notes](results.md#table-data-and-precision) describe utility aggregation, MMLU split sizes and the rounding difference in Table 23.
 
 The release provides a portable training implementation and the saved measurements used to audit it. Replotting a measurement does not constitute an independent training run. Exact reruns of the mixed-depth Dory and Inkling training procedures, the full IFM pipeline and every appendix ablation are outside this release. The archive of exploratory experiments is excluded.

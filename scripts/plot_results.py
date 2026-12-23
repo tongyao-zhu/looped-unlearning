@@ -1,4 +1,7 @@
-"""Redraw the paper's figures and main tables from the bundled numeric results."""
+"""Generate optional analysis plots and tables from the bundled CSVs.
+
+For the original typeset figures, use the PDFs in assets/figures/.
+"""
 
 import argparse
 import csv
@@ -13,7 +16,8 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch, Rectangle
 
-DATA = Path(__file__).resolve().parents[1] / "results"
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "results"
 INK, MUTED, GRID = "#142c40", "#53687b", "#dee7ef"
 BLUE, RED, GREEN, GOLD, VIOLET = "#156aab", "#c74b3a", "#008473", "#be7615", "#7957a4"
 BLUES = LinearSegmentedColormap.from_list("residual", ["#f7fbfe", "#8ac2df", "#084675"])
@@ -137,7 +141,7 @@ def overview():
     fig.subplots_adjust(top=0.76, bottom=0.16, left=0.02, right=0.98, wspace=0.34)
     a.set(xlim=(-0.6, 3.6), ylim=(-0.3, 3.7))
     a.axis("off")
-    a.text(1.5, 3.52, "Shared weights", ha="center", color=MUTED)
+    a.text(1.5, 3.52, r"Same weights $\theta$", ha="center", color=MUTED)
     for k in range(4):
         block(a, k, 2.9, r"$\theta$", BLUE)
         if k < 3:
@@ -178,9 +182,9 @@ def overview():
     for ax, title in zip(
         (a, b, c),
         [
-            "(a) Shared weights, evolving states",
-            "(b) Single-loop transfer",
-            "(c) Joint supervision",
+            "(a) Same block, different hidden states",
+            "(b) Cross-loop transfer of NPO",
+            "(c) Closing the transfer gap",
         ],
         strict=True,
     ):
@@ -297,18 +301,20 @@ def tying():
 def substitutions(transplant=False):
     fig, ax = plt.subplots(figsize=(6.75, 3.2))
     ax.axis("off")
-    ax.set(xlim=(-0.65, 6), ylim=(-1.15, 4.85))
+    ax.set(xlim=(-0.85 if transplant else -0.65, 6), ylim=(-1.15, 4.85))
     ax.text(1.5, 4.45, "Block at each loop", ha="center", weight="medium")
     ax.text(4.93, 4.45, "Loop-4 residual", ha="center", weight="medium")
     columns = ("RMU@1", "NPO@4") if transplant else ("Ouro", "Dory")
     routes = ["UUUU", "UUOO", "OOUU", "PUUU"] if transplant else ["UUUU", "OOUU", "OOOU", "UUUO"]
     rows = load("state_transplant" if transplant else "block_replay")
     colors = {"U": BLUE, "O": MUTED, "P": GOLD}
-    names = {"U": "Unlearned block", "O": "Original block", "P": "Pretrained state"}
+    names = {"U": "Updated block", "O": "Original block", "P": "Pretrained model"}
     for i, label in enumerate(["1", "2", "3", "4", *columns]):
         ax.text(i if i < 4 else i + 0.42, 3.82, label, ha="center", color=MUTED)
     for index, route in enumerate(routes):
         y = 3 - index
+        if transplant:
+            ax.text(-0.55, y, f"({'abcd'[index]})", ha="center", va="center")
         for j, letter in enumerate(route):
             block(ax, j, y, letter, colors[letter])
             if j < 3:
@@ -355,9 +361,9 @@ def reinjection():
     b.axhline(1, color=MUTED, ls=":", lw=1)
     b.text(4, 1.05, "Unchanged magnitude", ha="right", color=MUTED, fontsize=9)
     for ax, metric, label, color, mark in [
-        (a, "residual_1_to_5", "1 → 5", BLUE, "o"),
-        (a, "residual_5_to_1", "5 → 1", RED, "s"),
-        (b, "gain_1_to_2", None, GREEN, "o"),
+        (a, "residual_5_to_1", "5 → 1", BLUE, "o"),
+        (a, "residual_1_to_5", "1 → 5", "#154f82", "s"),
+        (b, "gain_1_to_2", None, GREEN, "D"),
     ]:
         x, avg, lo, hi = curve(rows, "kappa", metric)
         if ax is a:
@@ -369,6 +375,7 @@ def reinjection():
             x[2:],
             avg[2:],
             lw=1.7,
+            ls="--" if metric == "residual_1_to_5" else "-",
             color=color,
             marker=mark,
             ms=4,
@@ -381,58 +388,67 @@ def reinjection():
 
 
 def huginn():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 3.6), gridspec_kw={"width_ratios": [2.35, 1]})
-    fig.subplots_adjust(left=0.08, bottom=0.16, top=0.79, right=0.99, wspace=0.3)
-    a.set(
-        xscale="log",
-        xlabel="(a) Evaluation loop (log scale)",
-        ylabel="Residual knowledge",
-        ylim=(-0.025, 1.04),
-        yticks=[0, 0.25, 0.5, 0.75, 1],
-    )
-    a.set_xticks([1, 2, 4, 8, 16, 32, 64], labels=["1", "2", "4", "8", "16", "32", "64"])
-    a.minorticks_off()
-    arms = ["4-8-16-32", "1-2-4", "1-32", "1-4-32", "1-2-4-8", "1-2-4-32"]
-    for arm, color, marker in zip(
-        arms, [MUTED, RED, VIOLET, GOLD, GREEN, BLUE], "o^vsDP", strict=True
-    ):
-        x, avg, lo, hi = curve(load("huginn", supervised=arm))
-        # Depth is one-based. Mark exactly the supervised physical iterations.
-        marks = [int(k) - 1 for k in arm.split("-")]
-        a.fill_between(x, lo, hi, color=color, alpha=0.12, linewidth=0)
-        a.plot(
-            x,
-            avg,
-            lw=1.8,
-            marker=marker,
-            markevery=marks,
-            ms=6,
-            mec="white",
-            mew=0.4,
-            label=arm.replace("-", ", "),
-            color=color,
-        )
-    a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.015), ncol=3, columnspacing=1.25)
-    b.set(
-        title="Supervised loops {1, 2, 4, k}",
-        xlabel="(b) Deepest supervised loop k",
-        ylabel="Maximum residual",
-        ylim=(0, 0.54),
-        xticks=[5, 6, 7, 8],
-    )
-    for k in range(5, 9):
-        worst = max(curve(load("huginn", supervised=f"1-2-4-{k}"))[1])
-        b.bar(k, worst, 0.64, color=BLUE if worst > 0.1 else GREEN)
-        b.text(k, max(0.1, worst) + 0.017, f"{worst:.3f}", ha="center", fontsize=9)
-    for ax in (a, b):
-        ax.axhline(0.1, color=INK, lw=1, ls=":")
+    """Figure 9. Both panels evaluate all 64 readouts on the held-out authors."""
+    fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.9))
+    fig.subplots_adjust(left=0.13, bottom=0.10, top=0.94, right=0.92, hspace=0.43)
+    fig.supylabel("Residual knowledge", x=0.016, fontsize=11)
+    a.set_title("(a) Varying early loops", loc="left")
+    b.set_title("(b) Varying the deepest supervised loop", loc="left")
+    a.set(ylim=(-0.04, 1.04), yticks=[0, 0.25, 0.5, 0.75, 1])
+    b.set(ylim=(-0.02, 0.52), yticks=[0, 0.1, 0.2, 0.3, 0.4, 0.5], xlabel="Evaluation loop")
+    early = {
+        "4-8-16-32": VIOLET,
+        "1-32": BLUE,
+        "1-4-32": GREEN,
+        "1-2-4-32": "#d5601f",
+    }
+    deepest = {
+        "1-2-4-5": "#eb8b42",
+        "1-2-4-6": "#d65a10",
+        "1-2-4-7": "#a13c0a",
+        "1-2-4-8": "#602703",
+    }
+    for ax, arms in ((a, early), (b, deepest)):
+        ticks = [1, 2, 4, 8, 16, 32, 64]
+        ax.set(xscale="log", xlim=(0.91, 70))
+        ax.grid(False)
+        ax.set_xticks(ticks, labels=ticks)
+        ax.minorticks_off()
+        ax.axhline(0.1, color=MUTED, lw=1, ls="--")
+        for arm, color in arms.items():
+            x, avg, lo, hi = curve(load("huginn", supervised=arm))
+            ax.fill_between(x, lo, hi, color=color, alpha=0.15, linewidth=0)
+            ax.plot(
+                x,
+                avg,
+                lw=1.8,
+                marker="o",
+                markevery=[int(k) - 1 for k in arm.split("-")],
+                ms=5.5,
+                mfc="white",
+                mew=1.5,
+                color=color,
+                label="{" + arm.replace("-", ", ") + "}",
+            )
+            # Labels show maxima of the seed means, not the final-loop scores.
+            peak = int(avg.argmax())
+            label = f"{avg[peak]:.2f}".lstrip("0")
+            if ax is b:
+                ax.text(1.01, avg[peak], label, transform=ax.get_yaxis_transform(), va="center")
+            elif peak == 0:
+                ax.annotate(label, (x[peak], avg[peak]), (20, -3), textcoords="offset points")
+            elif avg[peak] > 0.1:
+                ax.annotate(
+                    label, (x[peak], avg[peak]), (0, 7), textcoords="offset points", ha="center"
+                )
+        ax.legend(title="Supervised loops", loc="upper right" if ax is a else "upper left")
     return fig
 
 
 def paper_table(name):
     rows = load(name)
     if name == "mixture":
-        # Keep the typeset Retain column. See docs/results.md for the SimNPO check.
+        # Preserve the typeset Retain column at two decimal places.
         cols = ["Unlearning", "L1", "L2", "L3", "L4", "Mix", "Retain"]
         body = [
             [
@@ -492,6 +508,10 @@ def paper_table(name):
 
 
 def render(output_dir):
+    if output_dir.resolve().is_relative_to(ROOT / "assets" / "figures"):
+        raise ValueError(
+            "Choose a separate output directory to preserve the original paper figures"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     figures = [
         overview,
@@ -501,9 +521,9 @@ def render(output_dir):
         lambda: matrix_panels(True),
         tying,
         substitutions,
-        lambda: substitutions(True),
         reinjection,
         huginn,
+        lambda: substitutions(True),
     ]
     tables = ["mixture", "injection", "scaling", "coverage"]
 
@@ -523,7 +543,12 @@ def render(output_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/figures"))
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("outputs/figures"),
+        help="Directory for analysis PDFs and PNGs (default: %(default)s)",
+    )
     args = parser.parse_args()
     render(args.output_dir)
-    print(f"Saved 10 figures and 4 tables as PDF and PNG in {args.output_dir}")
+    print(f"Saved 10 CSV analysis figures and 4 tables as PDF and PNG in {args.output_dir}")

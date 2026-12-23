@@ -74,7 +74,7 @@ python -m loop_unlearning.retain --author-split test \
 ## Block substitution and state transplant
 
 <p align="center">
-  <img src="../assets/figures/figure07.png" width="680" alt="Using the updated core only on the last loop produces most of the forgetting in Dory and a smaller effect in Ouro.">
+  <a href="../assets/figures/npo4_passes.pdf"><img src="../assets/figures/npo4_passes.png" width="600" alt="Using the unlearned block only on the last loop produces most of the forgetting in Dory and a smaller effect in Ouro."></a>
 </p>
 
 For Figure 7, train a **core-only** NPO@4 update, keeping all other parameters fixed. At evaluation, choose the original block (O) or the unlearned block (U) at each physical loop. For example, `UUUO` applies the updated block on the first three passes and restores the original on the last pass.
@@ -87,7 +87,11 @@ python -m loop_unlearning.replay --family ouro --model runs/original \
 
 Use `--family dory` with compatible local Dory snapshots for the corresponding substitution. The default batch size here is one. The original model supplies all components outside the recurrent block. Analyze a route such as `outputs/replay/OOOU.csv` as an updated model against the original and retain references at the same four depths. Verify OOOO before interpreting any other route.
 
-Figure 8 takes the recurrent layers of the **full update** for RMU@1 or NPO@4 and holds the other components at the original parameters. For the pretrained-state control, pass a local pretrained Ouro snapshot as the donor.
+<p align="center">
+  <a href="../assets/figures/transplant.pdf"><img src="../assets/figures/transplant.png" width="600" alt="Figure 10. Holding the other weights fixed, we vary which block supplies the state at each loop for two Ouro updates."></a>
+</p>
+
+Appendix Figure 10 takes the recurrent layers of the **full update** for RMU@1 or NPO@4 and holds the other components at the original parameters. For the pretrained-state control, pass a local pretrained Ouro snapshot as the donor.
 
 ```bash
 python -m loop_unlearning.replay --family ouro --model runs/original \
