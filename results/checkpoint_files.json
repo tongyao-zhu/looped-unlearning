@@ -1,0 +1,292 @@
+{
+  "original": {
+    "config.json": {
+      "bytes": 2069,
+      "sha256": "d4211a0fa42e300b8a0e03891d840c18e0e6f7aab8431c205928c747122b2540"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3710,
+      "sha256": "7936619f224ec48539a38f8d7dbc64b3c1ba397f4c4b753397d52116cf71dcd8"
+    },
+    "special_tokens_map.json": {
+      "bytes": 857,
+      "sha256": "aadabc9bd7e3f4738bc1160ef0aa932ba09401c1f11271bd269a21ba987b353b"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "184708f4ae165e78300848f476848662c6f83ada7f0056dcd9be837ca4c141a5"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "c3942043ce5c08f8a7016a2feca1d4e40be309af471fad45f459ad1727668276"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "f1538182490aa9370f98c5d5607fe84e3aa1f2417959fc88c310b31b38ead58f"
+    }
+  },
+  "retain": {
+    "config.json": {
+      "bytes": 2069,
+      "sha256": "d4211a0fa42e300b8a0e03891d840c18e0e6f7aab8431c205928c747122b2540"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3710,
+      "sha256": "7936619f224ec48539a38f8d7dbc64b3c1ba397f4c4b753397d52116cf71dcd8"
+    },
+    "special_tokens_map.json": {
+      "bytes": 857,
+      "sha256": "aadabc9bd7e3f4738bc1160ef0aa932ba09401c1f11271bd269a21ba987b353b"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "bd0008a94987219d8d906750f14367edd90517f02bd06c6945cb2b8ea1797b97"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "f59a88c31998cb746682310e060ded0a46b7125a4064ea412d74d8541cb15446"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "01f92c88c117e0c46feb9433bdb48c1d954004c5f000fb3f8d093c05d3653856"
+    }
+  },
+  "npo4-s0": {
+    "config.json": {
+      "bytes": 2070,
+      "sha256": "6ee51c22543c043574fe614d0ddcb2df9b4c9c3fc4739706caa10952f4953c16"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3818,
+      "sha256": "1f278d4d56b2649beacab50fe32b4400cc413d7b59d1b63dca364ffccb4a9f4e"
+    },
+    "special_tokens_map.json": {
+      "bytes": 971,
+      "sha256": "ee5a003992ff07a0d80605abd699ec47f49f59a1b9de9d3525caffd633a1e0a5"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "5c96238279d9145568690660a6e8187133ad434030b3a9e0e12155f99ecbaf5c"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "23ffc0c9bdbe177f3f183531ad5e94554a740bc0e47634574af435c5a2aa3c50"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "3c46352cee678895716162053f6a810c2c22e866469305dac0c6189f057f7d8f"
+    }
+  },
+  "npo4-s1": {
+    "config.json": {
+      "bytes": 2070,
+      "sha256": "6ee51c22543c043574fe614d0ddcb2df9b4c9c3fc4739706caa10952f4953c16"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3818,
+      "sha256": "1f278d4d56b2649beacab50fe32b4400cc413d7b59d1b63dca364ffccb4a9f4e"
+    },
+    "special_tokens_map.json": {
+      "bytes": 971,
+      "sha256": "ee5a003992ff07a0d80605abd699ec47f49f59a1b9de9d3525caffd633a1e0a5"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "94275955961b965635621ac535a7042ac6a983151980b40c103c383909a916b0"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "c34f97a64dbd23fbda9e24a6b3fe9ad497daedf3f025b9c2a41efdcc2ab10705"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "af0de8bf6660f4608086f2897f7a596601d2a65c4a4d38334ca55e9e6f8d665e"
+    }
+  },
+  "npo4-s2": {
+    "config.json": {
+      "bytes": 2070,
+      "sha256": "6ee51c22543c043574fe614d0ddcb2df9b4c9c3fc4739706caa10952f4953c16"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3818,
+      "sha256": "1f278d4d56b2649beacab50fe32b4400cc413d7b59d1b63dca364ffccb4a9f4e"
+    },
+    "special_tokens_map.json": {
+      "bytes": 971,
+      "sha256": "ee5a003992ff07a0d80605abd699ec47f49f59a1b9de9d3525caffd633a1e0a5"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "5f541324d873ccd9f1d9f3fe0e28401bed17b2a80d839dbf492261af471609b1"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "fb76eb968daaa7ac73aad51f6c2e14e9779d53f5d5735f9941ca5d4129fe43c2"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "1f3984b655575f730bbdc36d598a3fb4ce4dbe0a42f79e22211e340155f47caf"
+    }
+  }
+}

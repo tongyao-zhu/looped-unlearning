@@ -1,0 +1,10 @@
+Shared Weights, Uneven Forgetting
+Tongyao Zhu, Wai Hong Teh and Min-Yen Kan
+
+The TOFU data handling and training protocol follow OpenUnlearning
+(https://github.com/locuslab/open-unlearning). The accompanying MIT
+notice is in third_party/OpenUnlearning.LICENSE.
+
+The software license does not grant rights to external models, datasets
+or third-party implementations. Obtain these from their maintainers under
+their respective terms. No model weights are distributed with this code.

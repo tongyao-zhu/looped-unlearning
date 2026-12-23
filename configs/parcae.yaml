@@ -1,0 +1,23 @@
+family: parcae
+finetune:
+  method: sft
+  depths: [8]
+  lr: 2.0e-5
+  epochs: 8
+  micro_batch: 8
+  seeds: [0]
+  bf16: true
+unlearning:
+  lr: 1.0e-4
+  epochs: 20
+  micro_batch: 1
+  beta: 0.1
+  gamma: 3
+  seeds: [0, 1, 2]
+recipes:
+  npo@1: {method: npo, depths: [1], lr: 3.0e-5, gamma: 1, epochs: 10}
+  npo@2: {method: npo, depths: [2], lr: 3.0e-5, gamma: 1, epochs: 10}
+  npo@4: {method: npo, depths: [4], lr: 5.0e-5, gamma: 1}
+  npo@8: {method: npo, depths: [8]}
+  loopnpo: {method: npo, depths: [1, 2, 3, 4, 5, 6, 7, 8]}
+  loopnpo-matched4: {method: npo, depths: [1, 2, 4, 8], lr: 5.0e-5, gamma: 1}

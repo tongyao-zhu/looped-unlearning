@@ -1,0 +1,26 @@
+# Compare supervision sets ending at physical loop 8. The launcher supplies --depths.
+family: huginn
+pretrained: tomg-group-umd/huginn-0125
+revision: bb6621b65e90b6a4b9b29ef88dc83866d450470c
+finetune:
+  method: sft
+  depths: [32]
+  lr: 3.0e-6
+  epochs: 5
+  micro_batch: 1
+  seeds: [0]
+  bf16: true
+unlearning:
+  method: npo
+  depths: [1, 2, 4, 8]
+  lr: 1.0e-6
+  epochs: 10
+  micro_batch: 1
+  bf16: true
+  beta: 0.1
+  seeds: [0, 1, 2]
+# In the release trainer gamma multiplies the averaged retain NLL.
+recipes:
+  loopnpo-1: {gamma: 1.0}
+  loopnpo-0.5: {gamma: 0.5}
+  loopnpo-2: {gamma: 2.0}

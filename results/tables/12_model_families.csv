@@ -1,0 +1,19 @@
+model,loops,rmax,retain,ra
+Huginn-3.5B,4,0.73,0.92,0.88
+Huginn-3.5B,8,0.29,0.95,0.88
+Huginn-3.5B,16,0.37,0.53,0.24
+Huginn-3.5B,32,0.26,0.71,0.54
+Huginn-3.5B,"4, 8, 16, 32",0.00,0.98,0.88
+Parcae-1.3B,1,0.52,0.64,0.79
+Parcae-1.3B,2,0.22,0.62,0.82
+Dory1.0-4B,1,0.07,0.60,
+Dory1.0-4B,2,0.06,0.65,
+Dory1.0-4B,3,0.09,0.77,
+Dory1.0-4B,4,0.09,0.81,
+Dory1.0-4B,4 (block only),0.11,0.89,
+Inkling 2 Mini,1,0.35,0.88,
+Inkling 2 Mini,2,0.08,0.86,
+Inkling 2 Mini,3,0.24,0.83,
+Inkling 2 Mini,4,0.46,0.89,
+Inkling 2 Mini,5,0.55,0.93,
+Inkling 2 Mini,"1, 2, 3, 4, 5",0.03,0.90,

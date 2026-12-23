@@ -1,0 +1,2 @@
+# Run from the repository root. Install the appropriate PyTorch wheel first on GPU nodes.
+-e .[train,plots,test]

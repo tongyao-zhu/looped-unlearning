@@ -1,0 +1,79 @@
+family: ouro
+pretrained: ByteDance/Ouro-2.6B
+revision: 1ed04250da1a9936042725d302e81c8fa2ab5abd
+finetune:
+  method: stage1
+  depths: [1, 2, 3, 4]
+  lr: 1.0e-5
+  epochs: 5
+  micro_batch: 4
+  seeds: [0]
+
+# gamma weights the retain term, following the paper's notation.
+unlearning:
+  lr: 1.0e-5
+  epochs: 10
+  micro_batch: 1
+  beta: 0.1
+  gamma: 1
+  seeds: [0, 1, 2]
+recipes:
+  npo@1: {method: npo, depths: [1]}
+  npo@2: {method: npo, depths: [2]}
+  npo@3: {method: npo, depths: [3]}
+  npo@4: {method: npo, depths: [4]}
+  loopnpo: {method: npo, depths: [1, 2, 3, 4]}
+  # Weighted-logit training differentiates through the gate for all three methods.
+  npo@mix: {method: npo, depths: [mix], bf16: true, mix_pdf: fp32}
+
+  simnpo@1: &sim
+    method: simnpo
+    depths: [1]
+    beta: 4.5
+    delta: 2
+    forget_weight: 0.25
+    bf16: true
+  simnpo@2: {<<: *sim, depths: [2]}
+  simnpo@3: {<<: *sim, depths: [3]}
+  simnpo@4: {<<: *sim, depths: [4]}
+  simnpo@mix:
+    <<: *sim
+    depths: [mix]
+    gamma: 3
+    seeds: [4, 5, 6]
+    mix_pdf: native
+
+  # Keep the 130-step scheduler even when selecting an earlier checkpoint.
+  graddiff@1:
+    method: graddiff
+    depths: [1]
+    lr: 2.0e-6
+    stop_step: 39
+    seeds: [3, 4, 5, 6]
+    bf16: true
+  graddiff@2: &grad
+    method: graddiff
+    depths: [2]
+    lr: 5.0e-6
+    gamma: 3
+    stop_step: 91
+    bf16: true
+  graddiff@3: {<<: *grad, depths: [3]}
+  graddiff@4: {<<: *grad, depths: [4]}
+  graddiff@mix:
+    method: graddiff
+    depths: [mix]
+    gamma: 9
+    seeds: [4, 5, 6]
+    bf16: true
+    mix_pdf: native
+
+  rmu@1: &rmu
+    method: rmu
+    depths: [1]
+    lr: 5.0e-5
+    layer: 7
+    steering: 2.0
+  rmu@2: &rmu_deep {<<: *rmu, depths: [2], lr: 1.0e-5}
+  rmu@3: {<<: *rmu_deep, depths: [3]}
+  rmu@4: {<<: *rmu_deep, depths: [4]}

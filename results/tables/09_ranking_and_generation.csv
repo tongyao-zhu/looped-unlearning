@@ -1,0 +1,5 @@
+metric,readout,original,retain,npo4
+Top-1 (%),Loop 1,68.3,50.5,55.3
+Top-1 (%),Loop 4,80.5,47.3,44.6
+ROUGE-L recall,Loop 1,0.432,0.383,0.329
+ROUGE-L recall,Weighted output,0.707,0.392,0.290

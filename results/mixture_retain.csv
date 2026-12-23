@@ -1,0 +1,25 @@
+method,seed,readout,retain_ratio
+Mixture SimNPO,4,1,0.967785
+Mixture SimNPO,4,2,0.947331
+Mixture SimNPO,4,3,0.935103
+Mixture SimNPO,4,4,0.937316
+Mixture SimNPO,5,1,0.953372
+Mixture SimNPO,5,2,0.994541
+Mixture SimNPO,5,3,0.974749
+Mixture SimNPO,5,4,0.976419
+Mixture SimNPO,6,1,0.945552
+Mixture SimNPO,6,2,0.969643
+Mixture SimNPO,6,3,0.936092
+Mixture SimNPO,6,4,0.942258
+Mixture GradDiff,4,1,0.954424
+Mixture GradDiff,4,2,0.936056
+Mixture GradDiff,4,3,0.905823
+Mixture GradDiff,4,4,0.906728
+Mixture GradDiff,5,1,0.96105
+Mixture GradDiff,5,2,0.949073
+Mixture GradDiff,5,3,0.94886
+Mixture GradDiff,5,4,0.936108
+Mixture GradDiff,6,1,0.960732
+Mixture GradDiff,6,2,0.928528
+Mixture GradDiff,6,3,0.900959
+Mixture GradDiff,6,4,0.883148

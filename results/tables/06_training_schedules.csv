@@ -1,0 +1,8 @@
+model,epochs,supervision,finetune_lr,npo_lr
+Ouro (both sizes),5,Stage-I,10^-5,10^-5
+Huginn-3.5B,5,Loop 32,3×10^-6,10^-6
+Parcae-1.3B,8,Loop 8,2×10^-5,3×10^-5
+Dory1.0-4B,8,Sampled,10^-5,10^-4 or 3×10^-5
+Inkling 2 Mini,5,Sampled,5×10^-5,3×10^-5
+LoopedLM-P1,6,All eight loops,2×10^-5,3×10^-5
+LoopedLM-P2,6,All five loops,2×10^-5,5×10^-5

@@ -1,0 +1,24 @@
+family: ouro
+pretrained: ByteDance/Ouro-1.4B
+revision: 574fa66cb8bf5abdc979642d01cf2b79b16bfab1
+finetune:
+  method: stage1
+  depths: [1, 2, 3, 4]
+  lr: 1.0e-5
+  epochs: 5
+  micro_batch: 4
+  seeds: [0]
+unlearning:
+  lr: 1.0e-5
+  epochs: 10
+  micro_batch: 1
+  beta: 0.1
+  gamma: 1
+  seeds: [0, 1, 2]
+recipes:
+  npo@1: {method: npo, depths: [1]}
+  npo@2: {method: npo, depths: [2]}
+  npo@3: {method: npo, depths: [3]}
+  npo@4: {method: npo, depths: [4]}
+  npo@mix: {method: npo, depths: [mix], bf16: true, mix_pdf: fp32}
+  loopnpo: {method: npo, depths: [1, 2, 3, 4]}
