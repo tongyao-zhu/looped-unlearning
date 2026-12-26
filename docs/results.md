@@ -102,7 +102,7 @@ precision.
 
 **Tables 10, 11 and 21.** Check the MMLU sample size before comparing drops. Table 10 records it in `mmlu_n`. Table 11 uses all 14,042 questions and Table 21 uses the 1,425-question subset. For MMLU drops we first take the worst loop within each seed, then average seeds.
 
-**Table 23.** The [fixed-depth comparison](followups.md) contributes the {8}, {2, 4, 6, 8} and {1, …, 8} rows and reuses {1, 2, 4, 8}. We take residuals and RetainProb on the test authors, and report pooled generation ratios at loop 32. For {4, 8, 16, 32}, the manuscript lists 0.959. The per-seed values in `huginn.csv` average to 0.959673 at loop 1, which rounds to 0.960. The table snapshot preserves the printed value. Both give 0.96 in Figure 9.
+**Table 23.** The [fixed-depth comparison](followups.md) contributes the {8}, {2, 4, 6, 8} and {1, …, 8} rows and reuses {1, 2, 4, 8}. We take residuals and RetainProb on the test authors, and report pooled generation ratios at loop 32.
 
 The update-scaling evaluation in Table 3 and the direct checkpoint evaluations
 in Tables 1, 2 and 4 use their respective experiment exports. Small differences
