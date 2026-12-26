@@ -1,5 +1,5 @@
 Shared Weights, Uneven Forgetting
-Tongyao Zhu, Wai Hong Teh and Min-Yen Kan
+Tongyao Zhu, Wai Hong Teh, Timothy Baldwin and Min-Yen Kan
 
 The TOFU data handling and training protocol follow OpenUnlearning
 (https://github.com/locuslab/open-unlearning). The accompanying MIT

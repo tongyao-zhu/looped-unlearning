@@ -1,8 +1,8 @@
 # 🔁 Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models
 
-Tongyao Zhu, Wai Hong Teh, and Min-Yen Kan
+Tongyao Zhu<sup>1</sup>, Wai Hong Teh<sup>1</sup>, Timothy Baldwin<sup>2</sup>, and Min-Yen Kan<sup>1</sup>
 
-<sub>National University of Singapore</sub>
+<sub><sup>1</sup>National University of Singapore, <sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</sub>
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-green.svg)](pyproject.toml)
@@ -111,7 +111,7 @@ The five Ouro-2.6B snapshots for the NPO@4 comparison are private. The repositor
 ```bibtex
 @unpublished{zhu2026shared,
   title  = {Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models},
-  author = {Zhu, Tongyao and Teh, Wai Hong and Kan, Min-Yen},
+  author = {Zhu, Tongyao and Teh, Wai Hong and Baldwin, Timothy and Kan, Min-Yen},
   year   = {2026},
   note   = {Manuscript}
 }
