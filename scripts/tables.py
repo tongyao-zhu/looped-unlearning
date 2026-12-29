@@ -34,14 +34,14 @@ def main():
     p.add_argument("--output", type=Path, default=Path("outputs/tables.md"))
     args = p.parse_args()
     inputs = sorted((ROOT / "results/tables").glob("*.csv"))
-    if [x.name[:2] for x in inputs] != [f"{i:02d}" for i in range(1, 24)]:
+    if [x.name[:2] for x in inputs] != [f"{i:02d}" for i in range(1, 23)]:
         raise ValueError("Missing or repeated table number")
     args.output.parent.mkdir(exist_ok=True, parents=True)
     intro = """# Tables from Shared Weights, Uneven Forgetting
 
 These tables preserve the manuscript's displayed precision. Dashes denote unreported cells.
-Table 3 reports signed accuracy change. Table 10 reports the drop in percentage points.
-In Table 23 an asterisk marks a GPU time measured on seed 0.
+Table 3 reports signed accuracy change. Table 9 reports the drop in percentage points.
+In Table 21 an asterisk marks a GPU time measured on seed 0.
 See docs/paper_map.md in the repository for protocols and known rounding differences.
 """
     args.output.write_text("\n".join([intro, *map(render, inputs)]))

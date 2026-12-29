@@ -9,7 +9,7 @@ These commands run offline with Python 3.11 or later.
 | Command | What it checks or produces |
 | --- | --- |
 | [`python scripts/reproduce.py`](reproduce.py) | Checks per-question scores, MMLU counts, loop coverage and Huginn selection. Writes four CSVs to `outputs/audit/`. |
-| [`python scripts/tables.py`](tables.py) | Collects the 23 rounded table snapshots in `outputs/tables.md`. |
+| [`python scripts/tables.py`](tables.py) | Collects the 22 rounded table snapshots in `outputs/tables.md`. |
 | [`python scripts/followups.py`](followups.py) | Recomputes the Huginn placement and Ouro holdout comparisons. Records the choices made on the development split under `outputs/followups/`. |
 | [`python scripts/verify_checkpoint.py`](verify_checkpoint.py) | Takes a role and local directory. Checks every file against the [checkpoint manifest](../docs/checkpoints.md). |
 

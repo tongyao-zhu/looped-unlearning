@@ -77,7 +77,7 @@ def test_npo_overview():
 
 def test_printed_ouro_scores_round_once():
     cells = groups("objectives", "method", "target", "readout")
-    full = [r for r in rows("tables/10_ouro_objectives") if r["mmlu_n"] == "14042"]
+    full = [r for r in rows("tables/09_ouro_objectives") if r["mmlu_n"] == "14042"]
     assert len(full) == 16
     for r in full:
         method, target = r["method"].split("@")
@@ -91,7 +91,7 @@ def test_full_mmlu_and_wmdp():
     for (_, _, task), records in cells.items():
         assert sorted(r["seed"] for r in records) == ["0", "1", "2"]
         assert {int(r["questions"]) for r in records} == {{"MMLU": 14042, "WMDP-bio": 1273}[task]}
-    printed = {r["loops"]: r for r in rows("tables/11_wmdp_aggregates") if r["lr"] == "2×10^-5"}
+    printed = {r["loops"]: r for r in rows("tables/10_wmdp_aggregates") if r["lr"] == "2×10^-5"}
     runs = groups("wmdp", "target", "task", "seed")
 
     def drop(r):
@@ -102,7 +102,7 @@ def test_full_mmlu_and_wmdp():
         for j in "1234":
             acc = average(cells[target, j, "WMDP-bio"], "unlearned_pct")
             assert row["acc" + j] == f"{acc:.1f}"
-        # Table 11 takes the worst loop per seed before averaging seeds.
+        # Table 10 takes the worst loop per seed before averaging seeds.
         worst_acc = [
             max(float(r["unlearned_pct"]) for r in runs[target, "WMDP-bio", seed]) for seed in "012"
         ]

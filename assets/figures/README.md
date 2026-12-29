@@ -17,4 +17,4 @@ Click a figure title to open the original vector PDF. The PNGs are previews for 
 
 [Figure data and analysis scripts](../../docs/results.md#figure-data) · [Paper map](../../docs/paper_map.md) · [Back to the project](../../README.md)
 
-The PDF files are the exact files included in the manuscript. Figure 1 uses the accompanying manuscript PNG. We rendered the remaining previews directly from the PDFs with Poppler. The optional plots generated from CSVs go to `outputs/figures/`.
+The PDF files are the exact files included in the manuscript, except Figure 2, which the manuscript now draws directly in LaTeX. Figure 1 uses the accompanying manuscript PNG. We rendered the remaining previews directly from the PDFs with Poppler. The optional plots generated from CSVs go to `outputs/figures/`.

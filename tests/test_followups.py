@@ -33,11 +33,11 @@ def test_huginn_contrast(tmp_path):
     assert not checks["joint"]["within_both"]["0.05"]
 
 
-def test_huginn_table23_fixed_depth(tmp_path):
+def test_huginn_table21_fixed_depth(tmp_path):
     """Use held-out residuals and RetainProb, but full-set generation at loop 32."""
     summary, _ = reproduce(DATA, tmp_path, "huginn")
     fixed = {r["arm"]: r for r in summary if r["retain_weight"] == 1 and r["probe"] == "test"}
-    with (DATA.parent / "tables/23_huginn_loop_selection.csv").open() as fp:
+    with (DATA.parent / "tables/21_huginn_loop_selection.csv").open() as fp:
         rows = list(csv.DictReader(fp))
     assert [r["loops"] for r in rows[-3:]] == ["8", "2,4,6,8", "1,2,3,4,5,6,7,8"]
     table = {r["loops"].replace(",", "-"): r for r in rows}

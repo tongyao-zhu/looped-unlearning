@@ -1,6 +1,6 @@
 # Which readouts and which facts does unlearning cover?
 
-These two TOFU studies ask what we miss when we evaluate only the readout and the questions used for unlearning. The fixed-weight Huginn comparison appears in [Table 23](../results/tables/23_huginn_loop_selection.csv). The utility sweeps and the Ouro holdout extend that analysis. The [data directory](../results/followups/) includes each seed's measurements, split indices, fact labels and training time. We release aggregate measurements per probe and readout, without question text or generations.
+These two TOFU studies ask what we miss when we evaluate only the readout and the questions used for unlearning. The fixed-weight Huginn comparison appears in [Table 21](../results/tables/21_huginn_loop_selection.csv). The utility sweeps and the Ouro holdout extend that analysis. The [data directory](../results/followups/) includes each seed's measurements, split indices, fact labels and training time. We release aggregate measurements per probe and readout, without question text or generations.
 
 [Huginn supervision sets](placement.md) · [Ouro question holdout](holdout.md) · [Utility comparison](#can-we-match-utility)
 
@@ -36,7 +36,7 @@ We unroll eight steps for every run and change the set of supervised readouts. A
 | 1–8 | 0.035 @ 41 | 0.035 @ 41 | 0 | 0.962 | 0.929 / 0.884 | 2.723 |
 | 8 | 0.661 @ 1 | 0.644 @ 2 | 61 | 0.989 | 0.960 / 0.928 | 1.557 |
 
-The table fixes the retain weight at 1. We reuse the three verified {1, 2, 4, 8} runs from the readout-selection experiment and add 33 runs across the full grid. For comparison with Table 23, residual and RetainProb use the test authors, while Retain / RA are loop-32 ROUGE-L recall ratios on all 400 retained and 100 real-author questions. GPU hours are the per-seed mean for unlearning alone.
+The table fixes the retain weight at 1. We reuse the three verified {1, 2, 4, 8} runs from the readout-selection experiment and add 33 runs across the full grid. For comparison with Table 21, residual and RetainProb use the test authors, while Retain / RA are loop-32 ROUGE-L recall ratios on all 400 retained and 100 real-author questions. GPU hours are the per-seed mean for unlearning alone.
 
 Moving supervision from loop 6 to loop 1 closes the sole gap in the evenly spaced set. Only 21 of 200 test questions are measurable at loop 1. Removing that loop reverses the ranking of the two four-point sets. Across all three retain weights the evenly spaced set misses only loop 1. The other sparse set always clears loop 1, but at weight 2 its worst residual reaches 0.1014 at loop 56. Supervising all eight clears every readout at all three weights.
 

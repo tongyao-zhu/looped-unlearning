@@ -81,7 +81,7 @@ weight of 1, 0.5 and 2.
 - **Utility.** RetainProb divides the sum of exponentiated mean answer log
   probabilities by the same sum for the original model. We evaluate it
   at all 64 loops. At loop 32 we also compute greedy ROUGE-L recall ratios
-  on retained and real-author questions. [Table 23](../results/tables/23_huginn_loop_selection.csv)
+  on retained and real-author questions. [Table 21](../results/tables/21_huginn_loop_selection.csv)
   uses the pooled generation scores on 400 and 100 questions, respectively.
   For utility matching we use the [author splits](../results/followups/splits.json)
   to select weights on development data and verify them on test data.

@@ -1,6 +1,6 @@
 # From paper to code
 
-The numbered files in [results/tables](../results/tables/) follow the main paper and its publication appendix. Run `python scripts/tables.py` to render the 23 CSV snapshots as Markdown. These preserve printed precision, including the signs of changes, missing cells and the asterisks on single-seed timing measurements. The unrounded data used for independent calculations live outside that directory.
+The numbered files in [results/tables](../results/tables/) follow the main paper and its publication appendix. Run `python scripts/tables.py` to render the 22 CSV snapshots as Markdown. These preserve printed precision, including the signs of changes, missing cells and the asterisks on single-seed timing measurements. The unrounded data used for independent calculations live outside that directory.
 
 Browse the [original figures](../assets/figures/) or find the [data for a specific plot](results.md#figure-data). The table below links each experiment to its implementation or recorded results.
 
@@ -20,18 +20,21 @@ Browse the [original figures](../assets/figures/) or find the [data for a specif
 
 ## Follow-up experiments
 
-The [supervision placement and question holdout studies](followups.md) expand the analysis of LoopNPO. The fixed-weight Huginn comparison appears in §5.2 and [Table 23](../results/tables/23_huginn_loop_selection.csv). The utility sweeps and Ouro question holdout extend the numbered results. Run `python scripts/followups.py` to analyze both. The [Huginn](placement.md) and [Ouro](holdout.md) guides describe how to start new runs.
+The [supervision placement and question holdout studies](followups.md) expand the analysis of LoopNPO. The fixed-weight Huginn comparison appears in §5.2 and [Table 21](../results/tables/21_huginn_loop_selection.csv). The utility sweeps and Ouro question holdout extend the numbered results. Run `python scripts/followups.py` to analyze both. The [Huginn](placement.md) and [Ouro](holdout.md) guides describe how to start new runs.
 
 ## Reading the appendix
 
 | Tables | Contents | Interpretation |
 | --- | --- | --- |
-| 5–7 | Model sizes, training schedules, measurable counts | Widths and parameter counts describe dense models. The appendix gives separate counts for the sparse Inkling model. |
-| 8–9 | Common questions, ranking and generation | The 224 questions also satisfy a ranking condition at every loop. Intersecting the four measurable sets alone leaves 359 questions. |
-| 10–11 | Ouro objectives and WMDP accuracy | The `mmlu_n` column distinguishes the 14,042-question test from the 1,425-question subset in Table 10. |
-| 12–14 | Families, matched Parcae, Inkling Base | The Base checkpoint has three passes. Figure 5 instead uses the five-readout variable-loop research model. |
-| 15–19 | Sharing, re-injection, matched architectures and agreement | The gain experiment uses random Gaussian perturbations with 5% root-mean-square norm. See [the implementation](interventions.md). Parcae's agreement row uses a pretrained model. |
-| 20–23 | Scaling, compute matching and loop selection | Table 23 gives held-out residuals and loop-32 generation utility. Asterisks indicate seed 0 only for GPU time. |
+| 5–6 | Model sizes and training schedules | Widths and parameter counts describe dense models. The appendix gives separate counts for the sparse Inkling model. |
+| 7–8 | Common questions, ranking and generation | The 224 questions also satisfy a ranking condition at every loop. Intersecting the four measurable sets alone leaves 359 questions. |
+| 9–10 | Ouro objectives and WMDP accuracy | The `mmlu_n` column distinguishes the 14,042-question test from the 1,425-question subset in Table 9. |
+| 11–13 | Families, matched Parcae, Inkling Base | The Base checkpoint has three passes. Figure 5 instead uses the five-readout variable-loop research model. |
+| 14–17 | Re-injection, matched architectures and agreement | The gain experiment uses random Gaussian perturbations with 5% root-mean-square norm. See [the implementation](interventions.md). Parcae's agreement row uses a pretrained model. |
+| 18–21 | Scaling, compute matching and loop selection | Table 21 gives held-out residuals and loop-32 generation utility. Asterisks indicate seed 0 only for GPU time. |
+| 22 | Loop selection for WMDP-bio on Inkling 2 Mini Base | Each entry takes the highest accuracy or largest MMLU drop across loops for each seed, then averages three seeds. Ranges cover the three seeds. The 570-question MMLU subset is specific to this table. |
+
+Some files keep detail that the paper leaves out. Tables 11, 19 and 21 have extra rows or columns, and Table 14 adds the spread across seeds.
 
 ## What the offline audit verifies
 
@@ -42,6 +45,6 @@ The [supervision placement and question holdout studies](followups.md) expand th
 
 ## Precision and scope
 
-Use unrounded measurements for all decisions. The [precision notes](results.md#table-data-and-precision) describe utility aggregation, MMLU split sizes and the rounding difference in Table 23.
+Use unrounded measurements for all decisions. The [precision notes](results.md#table-data-and-precision) describe utility aggregation, MMLU split sizes and the rounding difference in Table 21.
 
 The release provides a portable training implementation and the saved measurements used to audit it. Replotting a measurement does not constitute an independent training run. Exact reruns of the mixed-depth Dory and Inkling training procedures, the full IFM pipeline and every appendix ablation are outside this release. The archive of exploratory experiments is excluded.

@@ -40,7 +40,7 @@ python -m loop_unlearning.mmlu --model runs/npo@4_s0 --trust-remote-code \
 
 The evaluator checks the [MMLU test revision](https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe), row order, four rotated prompt tokenizations and Ouro letter IDs. It scores the next token among the four space-prefixed letters after a zero-shot prompt, padding on the left. The archived maximum was 1,044 tokens. The evaluator rejects prompts longer than 2,048 tokens and never truncates. Use `--limit` only for a smoke test.
 
-Compute accuracy over all four cyclic orders at each fixed loop. For Table 10 subtract the updated accuracy from the original in percentage points, take the largest loss over loops within each seed, then average over seeds. A negative drop indicates a gain. Table 3 displays the opposite sign. The 1,425-question comparison takes the first 25 questions per subject in the fixed test order. Do not select checkpoints using the full test scores.
+Compute accuracy over all four cyclic orders at each fixed loop. For Table 9 subtract the updated accuracy from the original in percentage points, take the largest loss over loops within each seed, then average over seeds. A negative drop indicates a gain. Table 3 displays the opposite sign. The 1,425-question comparison takes the first 25 questions per subject in the fixed test order. Do not select checkpoints using the full test scores.
 
 ## Huginn author split
 

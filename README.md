@@ -25,11 +25,11 @@ We propose **LoopNPO**, which averages the unlearning losses at several loops. S
 
 | Question | What we find |
 | --- | --- |
-| Does forgetting transfer across loops? | All 16 [objective and loop combinations](results/tables/10_ouro_objectives.csv) clear the supervised loop on Ouro-2.6B. Only RMU at loop 2 clears all four. |
+| Does forgetting transfer across loops? | All 16 [objective and loop combinations](results/tables/09_ouro_objectives.csv) clear the supervised loop on Ouro-2.6B. Only RMU at loop 2 clears all four. |
 | Does the model matter? | After NPO at loop 4, [Ouro-2.6B](assets/figures/overview.pdf) and [Dory](assets/figures/families.pdf) both clear loop 4. At loop 1, their residuals are 0.38 and 0.09, respectively. |
 | What do earlier loops contribute? | We [swap the original and unlearned blocks](assets/figures/npo4_passes.pdf) at inference. Using the unlearned block only on the final pass recovers most of the forgetting in Dory. In Ouro, forgetting builds up over several passes. |
-| Can we change how far forgetting transfers? | On [LoopedLM-P2](assets/figures/kappa_sweep.pdf), [doubling the decay rate](results/tables/17_independent_multipliers.csv) of the previous hidden state improves transfer in both directions between loops 1 and 5. |
-| Which loops need supervision? | On [Huginn](results/tables/23_huginn_loop_selection.csv), supervising {1, 2, 4, 8} clears all 64 readouts on the test authors. Moving supervision from loop 1 to loop 6 leaves **0.83** at loop 1, even though every later loop clears. |
+| Can we change how far forgetting transfers? | On [LoopedLM-P2](assets/figures/kappa_sweep.pdf), [doubling the decay rate](results/tables/15_independent_multipliers.csv) of the previous hidden state improves transfer in both directions between loops 1 and 5. |
+| Which loops need supervision? | On [Huginn](results/tables/21_huginn_loop_selection.csv), supervising {1, 2, 4, 8} clears all 64 readouts on the test authors. Moving supervision from loop 1 to loop 6 leaves **0.83** at loop 1, even though every later loop clears. |
 
 <table>
   <tr>
@@ -55,7 +55,7 @@ loop_unlearning/   Model readouts, training objectives, evaluation and intervent
 configs/           TOFU recipes for Ouro, Huginn and Parcae
 scripts/           Experiment launchers and offline analysis
 assets/figures/    Original paper PDFs and PNG previews
-results/           Per-seed measurements, figure data and 23 paper tables
+results/           Per-seed measurements, figure data and 22 paper tables
 docs/              Experiment guides and a map from paper sections to code
 tests/             CPU tests for training, scoring and reported results
 ```
@@ -100,7 +100,7 @@ Inspect `matrix.csv` and `per_seed.csv` under `runs/ouro26/transfer/`. To includ
 | Run another objective or model | [Training recipes](docs/training.md) · [Model support](docs/models.md) |
 | Check forgetting and utility | [Evaluation](docs/evaluation.md) · [Utility](docs/utility.md) · [Checkpoint verification](docs/checkpoints.md) |
 | Reproduce the mechanism experiments | [Block and state substitutions](docs/evaluation.md#block-substitution-and-state-transplant) · [Input re-injection](docs/interventions.md) |
-| Compare supervision sets at fixed training depth | [Huginn placement](docs/placement.md) · [Table 23](results/tables/23_huginn_loop_selection.csv) |
+| Compare supervision sets at fixed training depth | [Huginn placement](docs/placement.md) · [Table 21](results/tables/21_huginn_loop_selection.csv) |
 | Test reworded questions and other facts about the same author | [Ouro-1.4B holdout](docs/holdout.md) · [Results and utility checks](docs/followups.md) |
 | Analyze the figure data | [CSV inputs and plotting commands](docs/results.md) · [Tests](tests/) |
 

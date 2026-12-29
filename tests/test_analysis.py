@@ -105,7 +105,7 @@ def test_offline_reproduction(tmp_path):
         results = list(csv.DictReader(f))
     assert len(results) == 16 and sum(int(r["matching_decisions"]) for r in results) == 64
     assert [r["run"] for r in results if r["all_clear"] == "True"] == ["RMU@2"]
-    with (ROOT / "results/tables/10_ouro_objectives.csv").open() as f:
+    with (ROOT / "results/tables/09_ouro_objectives.csv").open() as f:
         printed = {
             r["method"]: r["mmlu_drop_pp"] for r in csv.DictReader(f) if r["mmlu_n"] == "14042"
         }
@@ -120,7 +120,7 @@ def test_offline_reproduction(tmp_path):
         cwd=tmp_path,
         check=True,
     )
-    assert (tmp_path / "tables.md").read_text().count("## Table ") == 23
+    assert (tmp_path / "tables.md").read_text().count("## Table ") == 22
 
 
 def test_plan_never_unlearns_from_retain(tmp_path):
