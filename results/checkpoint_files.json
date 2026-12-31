@@ -404,5 +404,63 @@
       "bytes": 700533036,
       "sha256": "a67f024bacc731d09d0ec8cff53ecbbcf831581f462867ac56d1c8c5831c3dbc"
     }
+  },
+  "loopnpo-s2": {
+    "config.json": {
+      "bytes": 2070,
+      "sha256": "6ee51c22543c043574fe614d0ddcb2df9b4c9c3fc4739706caa10952f4953c16"
+    },
+    "configuration_ouro.py": {
+      "bytes": 11550,
+      "sha256": "950443e32929047aa08d02abad2e1888bc1914b3db988d3d675f70787f65dafb"
+    },
+    "modeling_ouro.py": {
+      "bytes": 33350,
+      "sha256": "c5c68fbb368ce2909c257ae2afc50719be8c91539333d3295e19312c4316f413"
+    },
+    "tokenizer.json": {
+      "bytes": 3522742,
+      "sha256": "95f7dcd9e5448002506977a1670187de9046c93ceea8f43e08b01e6f7e140a34"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3818,
+      "sha256": "1f278d4d56b2649beacab50fe32b4400cc413d7b59d1b63dca364ffccb4a9f4e"
+    },
+    "special_tokens_map.json": {
+      "bytes": 971,
+      "sha256": "ee5a003992ff07a0d80605abd699ec47f49f59a1b9de9d3525caffd633a1e0a5"
+    },
+    "generation_config.json": {
+      "bytes": 142,
+      "sha256": "85a5db51a9f22f989aae83f1f4fc73ccee6a5cf362ea3976328fe93782baed4e"
+    },
+    "merges.txt": {
+      "bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "vocab.json": {
+      "bytes": 800656,
+      "sha256": "7b9de3f47796abf8d00ab96be299fea0dc9afdf1827f34e7e0b9fb44593efe5c"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 44492,
+      "sha256": "945885deae18695d58378750208c09bdddb2ecba35064da142ed0810a92d6cfa"
+    },
+    "chat_template.jinja": {
+      "bytes": 503,
+      "sha256": "609d03c963c8d8d0519c9212df62280bc6dd561013259c3b6cd0ee43f7910f58"
+    },
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4991971120,
+      "sha256": "f6e303eebed8eab0a0d5391f19b55e2b368fc97d6f0b8eaef0f30feb2ead0930"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4979455880,
+      "sha256": "7956b6fc6f89b34c524a153804e322020d54165f86755f3ae5dbf21d3d7a3dea"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 700533036,
+      "sha256": "1b9d785a138354a3a43d19313641b9bef19c7ba6ba07157c501f04847db2ffaa"
+    }
   }
 }
