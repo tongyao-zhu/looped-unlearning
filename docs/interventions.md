@@ -13,11 +13,13 @@ step size $d=\mathrm{softplus}(b)$ and rate $a=\exp(A_{\log})$. The recurrent
 layers at step $t$ receive
 
 $$
-\exp(-\kappa_{\rm decay} d a)\odot z_{t-1} +
-\kappa_{\rm in} d\odot W_{\rm inj}(e).
+\exp(-\lambda_{\rm dec} d a)\odot z_{t-1} +
+\lambda_{\rm in} d\odot W_{\rm inj}(e).
 $$
 
 `p2_input` expects a module with `dt_bias`, `A_log` and `input_adapter`.
+In the code, `kappa_in` and `kappa_decay` are $\lambda_{\rm in}$ and
+$\lambda_{\rm dec}$, and `kappa` sets both to the same $\lambda$.
 The default `kappa=1` recovers the standard gate. Setting both coefficients
 to zero passes the previous state through. The main sweep changes both terms
 together. The decoupled controls use `kappa_in=2, kappa_decay=1` and

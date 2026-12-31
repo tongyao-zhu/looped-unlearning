@@ -102,7 +102,7 @@ def test_full_mmlu_and_wmdp():
         for j in "1234":
             acc = average(cells[target, j, "WMDP-bio"], "unlearned_pct")
             assert row["acc" + j] == f"{acc:.1f}"
-        # Table 10 takes the worst loop per seed before averaging seeds.
+        # Table B.4 takes the worst loop per seed before averaging seeds.
         worst_acc = [
             max(float(r["unlearned_pct"]) for r in runs[target, "WMDP-bio", seed]) for seed in "012"
         ]

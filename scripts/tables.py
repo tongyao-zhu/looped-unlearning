@@ -6,6 +6,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# File numbers run from 01 to 22. The paper numbers appendix tables by section.
+LABELS = [
+    *"1234",
+    *("A.1", "A.2"),
+    *(f"B.{i}" for i in range(1, 8)),
+    *(f"C.{i}" for i in range(1, 7)),
+    *(f"D.{i}" for i in range(1, 4)),
+]
+
 
 def render(source):
     with source.open(newline="") as f:
@@ -19,7 +28,7 @@ def render(source):
 
     return "\n".join(
         [
-            f"## Table {int(number)}. {title.replace('_', ' ')}",
+            f"## Table {LABELS[int(number) - 1]}. {title.replace('_', ' ')}",
             "",
             line(header),
             line(["---"] * len(header)),
@@ -40,8 +49,9 @@ def main():
     intro = """# Tables from Shared Weights, Uneven Forgetting
 
 These tables preserve the manuscript's displayed precision. Dashes denote unreported cells.
-Table 3 reports signed accuracy change. Table 9 reports the drop in percentage points.
-In Table 21 an asterisk marks a GPU time measured on seed 0.
+Table 3 reports signed accuracy change. Table B.3 reports the drop in percentage points.
+In Table D.2 an asterisk marks a GPU time measured on seed 0.
+The kappa column in Table C.1 is lambda in the paper.
 See docs/paper_map.md in the repository for protocols and known rounding differences.
 """
     args.output.write_text("\n".join([intro, *map(render, inputs)]))

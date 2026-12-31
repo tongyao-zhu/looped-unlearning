@@ -72,8 +72,8 @@ for readability. The script never estimates missing measurements.
 | [5](../assets/figures/families.pdf) | [Model families](../results/families.csv) | NPO on TOFU. Loop numbers are physical iterations. The grids are 4/8/16/32 for Huginn, 1/2/4/8 for Parcae, 1–4 for Dory and 1–5 for Inkling 2 Mini **Varloop**. Parcae targets 4 and 8 use separately tuned settings. Inkling uses seeds 1001–1003 and the others use 0–2. |
 | [6](../assets/figures/tying_transfer.pdf) | [Training trajectories](../results/weight_tying.csv), [update norms](../results/update_norm.csv) | Ouro-2.6B NPO@4, 12 steps per seed. Relative norm compares the first block's update to the tied update for that seed. The matched control has endpoint measurements only. |
 | [7](../assets/figures/npo4_passes.pdf) | [Block substitutions](../results/block_replay.csv) | Core-only NPO@4 on Ouro and Dory. Each route specifies the unlearned (U) or original (O) block at successive loops. Ouro's source records have three decimal places per seed. |
-| [8](../assets/figures/kappa_sweep.pdf) | [Re-injection sweep](../results/reinjection.csv) | LoopedLM-P2, 20 settings, three NPO seeds in each direction. The loop 1→2 gain is computed once per setting on 400 forget questions before unlearning and repeated on the three rows for convenience. Open markers flag high perplexity. |
-| [9](../assets/figures/huginn_depths.pdf) | [Huginn loop selection](../results/huginn.csv) | Eight supervision sets, three seeds and 64 integer readouts. The CSV also includes {1, 2, 4} for the Table 21 comparison. The field `supervised` lists individual loops separated by hyphens. For example, `1-32` means only loops 1 and 32. |
+| [8](../assets/figures/kappa_sweep.pdf) | [Re-injection sweep](../results/reinjection.csv) | LoopedLM-P2, 20 settings, three NPO seeds in each direction. The `kappa` column is $\lambda$ in the paper. The loop 1→2 gain is computed once per setting on 400 forget questions before unlearning and repeated on the three rows for convenience. Open markers flag high perplexity. |
+| [9](../assets/figures/huginn_depths.pdf) | [Huginn loop selection](../results/huginn.csv) | Eight supervision sets, three seeds and 64 integer readouts. The CSV also includes {1, 2, 4} for the Table D.2 comparison. The field `supervised` lists individual loops separated by hyphens. For example, `1-32` means only loops 1 and 32. |
 | [10](../assets/figures/transplant.pdf) | [State substitutions](../results/state_transplant.csv) | Ouro-2.6B. Other weights are held at their original values during evaluation. P supplies the first hidden state from the pretrained model. This intervention uses different checkpoints from Figure 7. |
 
 Figure 9 uses the 200 questions from the ten authors held out for **loop
@@ -100,9 +100,9 @@ precision.
 
 **Table 1.** For Mixture SimNPO we first average the three confirmation seeds at each loop, then take the minimum Retain ratio across loops. This gives 0.948648, displayed as 0.95. Taking the minimum within each seed first would give 0.94.
 
-**Tables 9, 10 and 19.** Check the MMLU sample size before comparing drops. Table 9 records it in `mmlu_n`. Table 10 uses all 14,042 questions and Table 19 uses the 1,425-question subset. For MMLU drops we first take the worst loop within each seed, then average seeds.
+**Tables B.3, B.4 and C.6.** Check the MMLU sample size before comparing drops. Table B.3 records it in `mmlu_n`. Table B.4 uses all 14,042 questions and Table C.6 uses the 1,425-question subset. For MMLU drops we first take the worst loop within each seed, then average seeds.
 
-**Table 21.** The [fixed-depth comparison](followups.md) contributes the {8}, {2, 4, 6, 8} and {1, …, 8} rows and reuses {1, 2, 4, 8}. We take residuals and RetainProb on the test authors, and report pooled generation ratios at loop 32.
+**Table D.2.** The [fixed-depth comparison](followups.md) contributes the {8}, {2, 4, 6, 8} and {1, …, 8} rows and reuses {1, 2, 4, 8}. We take residuals and RetainProb on the test authors, and report pooled generation ratios at loop 32.
 
 The update-scaling evaluation in Table 3 and the direct checkpoint evaluations
 in Tables 1, 2 and 4 use their respective experiment exports. Small differences

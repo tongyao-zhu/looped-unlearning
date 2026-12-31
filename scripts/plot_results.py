@@ -352,7 +352,7 @@ def reinjection():
     for ax, title in zip(
         axes, ["(a) Cross-loop residual", "(b) Loop 1 → 2 carry-over"], strict=True
     ):
-        ax.set(title=title, xlabel=r"Re-injection $\kappa$", xticks=[0, 1, 1.5, 2, 2.5, 3, 4])
+        ax.set(title=title, xlabel=r"Re-injection $\lambda$", xticks=[0, 1, 1.5, 2, 2.5, 3, 4])
         ax.xaxis.set_major_formatter("{x:g}")
     a, b = axes
     a.set(ylabel="Residual knowledge", ylim=(-0.02, 0.85))

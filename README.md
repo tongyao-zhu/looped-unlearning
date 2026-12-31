@@ -101,7 +101,7 @@ Inspect `matrix.csv` and `per_seed.csv` under `runs/ouro26/transfer/`. To includ
 | Run another objective or model | [Training recipes](docs/training.md) · [Model support](docs/models.md) |
 | Check forgetting and utility | [Evaluation](docs/evaluation.md) · [Utility](docs/utility.md) · [Checkpoint verification](docs/checkpoints.md) |
 | Reproduce the mechanism experiments | [Block and state substitutions](docs/evaluation.md#block-substitution-and-state-transplant) · [Input re-injection](docs/interventions.md) |
-| Compare supervision sets at fixed training depth | [Huginn placement](docs/placement.md) · [Table 21](results/tables/21_huginn_loop_selection.csv) |
+| Compare supervision sets at fixed training depth | [Huginn placement](docs/placement.md) · [Table D.2](results/tables/21_huginn_loop_selection.csv) |
 | Test reworded questions and other facts about the same author | [Ouro-1.4B holdout](docs/holdout.md) · [Results and utility checks](docs/followups.md) |
 | Analyze the figure data | [CSV inputs and plotting commands](docs/results.md) · [Tests](tests/) |
 
