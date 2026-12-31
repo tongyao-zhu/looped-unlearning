@@ -4,6 +4,7 @@ Tongyao Zhu<sup>1</sup>, Wai Hong Teh<sup>1</sup>, Timothy Baldwin<sup>2</sup>, 
 
 <sub><sup>1</sup>National University of Singapore, <sup>2</sup>Mohamed bin Zayed University of Artificial Intelligence</sub>
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.49111-b31b1b.svg)](https://arxiv.org/abs/2612.49111)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-green.svg)](pyproject.toml)
 [![Figures](https://img.shields.io/badge/paper-figures-674ea7.svg)](assets/figures/)
@@ -109,11 +110,14 @@ The five Ouro-2.6B snapshots for the NPO@4 comparison are private. The repositor
 ## Citation ✍️
 
 ```bibtex
-@unpublished{zhu2026shared,
-  title  = {Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models},
-  author = {Zhu, Tongyao and Teh, Wai Hong and Baldwin, Timothy and Kan, Min-Yen},
-  year   = {2026},
-  note   = {Manuscript}
+@misc{zhu2026shared,
+  title         = {Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models},
+  author        = {Zhu, Tongyao and Teh, Wai Hong and Baldwin, Timothy and Kan, Min-Yen},
+  year          = {2026},
+  eprint        = {2612.49111},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.49111}
 }
 ```
 
